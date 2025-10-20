@@ -18,4 +18,19 @@ router.post("/", async (req,res) =>{
 
 })
 
+// Eliminar producto por ID
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const productoEliminado = await Producto.findByIdAndDelete(id);
+    if (!productoEliminado) {
+      return res.status(404).json({ message: "Producto no encontrado" });
+    }
+    res.json({ message: "Producto eliminado correctamente", producto: productoEliminado });
+  } catch (error) {
+    res.status(500).json({ message: "Error al eliminar producto", error });
+  }
+});
+
+
 export default router;

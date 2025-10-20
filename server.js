@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import productoRoutes from "./routes/productoRoutes.js";
-
+import anuncioRoutes from "./routes/anuncioRoutes.js"
 dotenv.config();
 
 // Crear la app
@@ -16,6 +16,7 @@ app.use(express.json());
 
 // Rutas
 app.use("/productos", productoRoutes);
+app.use("/anuncios", anuncioRoutes);
 
 // Conexión a MongoDB
 mongoose
